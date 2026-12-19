@@ -63,7 +63,7 @@ const projects = [
     liveUrl: "https://elixir.website",
   },
   {
-    title: "elazzounyclinic",
+    title: "El-Azzouny Clinic Records",
     description:
       "A patient records system for a neurology and physiotherapy clinic in Egypt. The reception desk and the doctor work from the same data, one on a PC and one from his phone, with nothing to install. The interface is Arabic and right to left, and the whole system runs on a single Cloudflare Worker with a serverless SQL database.",
     icon: Stethoscope,

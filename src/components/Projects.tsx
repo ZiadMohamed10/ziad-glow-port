@@ -24,6 +24,7 @@ import hermedImage from "@/assets/Hermed.png";
 import vyronImage from "@/assets/Vyron.png";
 import elixirImage from "@/assets/Elixir.png";
 import hotelbookingImage from "@/assets/Hotelbooking.png";
+import elazzounyclinicImage from "@/assets/elazzounyclinic.png";
 
 const projects = [
   {
@@ -60,6 +61,25 @@ const projects = [
     technologies: ["React", "Tailwind CSS", "TypeScript"],
     image: elixirImage,
     liveUrl: "https://elixir.website",
+  },
+  {
+    title: "elazzounyclinic",
+    description:
+      "A patient records system for a neurology and physiotherapy clinic in Egypt. The reception desk and the doctor work from the same data, one on a PC and one from his phone, with nothing to install. The interface is Arabic and right to left, and the whole system runs on a single Cloudflare Worker with a serverless SQL database.",
+    icon: Stethoscope,
+    status: "Demo",
+    technologies: [
+      "Cloudflare Workers",
+      "D1(SQLite)",
+      "Rt",
+      "Vanilla javaScript",
+      "HTML/CSS",
+      "wrangler",
+      "session auth",
+      "Cron jobs",
+    ],
+    image: elazzounyclinicImage,
+    liveUrl: "https://elazzouny-clinic.ziadhamed635.workers.dev/",
   },
   {
     title: "Hotel Booking",

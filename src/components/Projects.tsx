@@ -1,243 +1,271 @@
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
-import { Badge } from "@/components/ui/badge";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
+  ArrowUpRight,
   Building2,
-  Scale,
   Dumbbell,
-  Stethoscope,
-  SprayCan,
   Hotel,
+  Scale,
+  SprayCan,
+  Stethoscope,
 } from "lucide-react";
+import { Tilt } from "@/components/Tilt";
 import rightsImage from "@/assets/Rights.png";
 import elshibliImage from "@/assets/Elshibli.png";
-import dentalImage from "@/assets/dental-project.jpg";
 import hermedImage from "@/assets/Hermed.png";
 import vyronImage from "@/assets/Vyron.png";
 import elixirImage from "@/assets/Elixir.png";
 import hotelbookingImage from "@/assets/Hotelbooking.png";
 import elazzounyclinicImage from "@/assets/elazzounyclinic.png";
 
-const projects = [
+type Project = {
+  title: string;
+  description: string;
+  icon: typeof Scale;
+  technologies: string[];
+  image: string;
+  liveUrl?: string;
+  status?: string;
+};
+
+const projects: Project[] = [
   {
-    title: "Rights group",
+    title: "Rights Group",
     description:
-      "A professional full-stack law firm platform with responsive UI, structured service pages, and secure client inquiry management.",
+      "A full-stack law firm platform with structured service pages, a client inquiry flow and a responsive interface built to make a serious practice look serious online.",
     icon: Scale,
-    technologies: [
-      "React",
-      "Tailwind CSS",
-      "TypeScript",
-      ".NET",
-      "C#",
-      "SQL Server",
-    ],
+    technologies: ["React", "TypeScript", "Tailwind CSS", "TanStack Query", ".NET", "SQL Server"],
     image: rightsImage,
     liveUrl: "https://www.rightsgrp.com",
   },
-
+  {
+    title: "El-Azzouny Clinic Records",
+    description:
+      "A patient records system for a neurology and physiotherapy clinic. The reception desk works on a PC and the doctor from his phone, on the same data, with nothing to install. Arabic and right-to-left, on one Cloudflare Worker with a serverless SQL database.",
+    icon: Stethoscope,
+    technologies: ["Cloudflare Workers", "D1", "R2", "Vanilla JavaScript", "HTML/CSS", "Cron jobs"],
+    image: elazzounyclinicImage,
+    liveUrl: "https://elazzouny-clinic.ziadhamed635.workers.dev/",
+  },
   {
     title: "Vyron",
     description:
-      "Developed a responsive e-commerce website for Vyron, a fashion brand specializing in compression wear and sweatpants. The website features a clean design, smooth user experience, and allows users to easily browse and explore products across all devices.",
+      "An e-commerce site for Vyron, a compression-wear and sweatpants brand. Clean product browsing, smooth motion and a layout that holds up on every screen.",
     icon: Dumbbell,
-    technologies: ["React", "Tailwind CSS", "TypeScript"],
+    technologies: ["React", "TypeScript", "Vite", "React Router", "Tailwind CSS", "shadcn/ui"],
     image: vyronImage,
     liveUrl: "https://vyron-rho.vercel.app/",
   },
   {
     title: "Elixir",
     description:
-      "A modern frontend perfume brand website featuring a clean and elegant UI, responsive design, and a smooth user experience for showcasing luxury fragrance products.",
+      "A perfume brand site built around the product photography: quiet type, generous space and just enough motion to feel expensive.",
     icon: SprayCan,
-    technologies: ["React", "Tailwind CSS", "TypeScript"],
+    technologies: ["React 19", "TypeScript", "TanStack Start", "Tailwind CSS", "Supabase", "Cloudflare"],
     image: elixirImage,
     liveUrl: "https://elixir.website",
   },
   {
-    title: "El-Azzouny Clinic Records",
-    description:
-      "A patient records system for a neurology and physiotherapy clinic in Egypt. The reception desk and the doctor work from the same data, one on a PC and one from his phone, with nothing to install. The interface is Arabic and right to left, and the whole system runs on a single Cloudflare Worker with a serverless SQL database.",
-    icon: Stethoscope,
-    technologies: [
-      "Cloudflare Workers",
-      "D1(SQLite)",
-      "Rt",
-      "Vanilla javaScript",
-      "HTML/CSS",
-      "wrangler",
-      "session auth",
-      "Cron jobs",
-    ],
-    image: elazzounyclinicImage,
-    liveUrl: "https://elazzouny-clinic.ziadhamed635.workers.dev/",
-  },
-  {
     title: "Hotel Booking",
     description:
-      "A modern hotel booking platform that allows users to explore available rooms, view detailed information, and make reservations through a smooth and responsive user experience.",
+      "A booking platform for browsing rooms, reading the details that matter and reserving without friction.",
     icon: Hotel,
-    technologies: ["React", "Tailwind CSS", "JavaScript"],
+    technologies: ["React 19", "Vite", "React Router", "JavaScript", "Tailwind CSS", "Clerk"],
     image: hotelbookingImage,
     liveUrl: "https://hotel-booking-bice-seven.vercel.app/",
   },
   {
-    title: "Hermed Delivering Dental Excellence",
+    title: "Hermed",
     description:
-      "Premium dental instruments, equipment, and supplies for professionals who demand the best",
+      "A catalogue and ordering platform for premium dental instruments and supplies, with a product catalogue, an ordering flow and a customer portal.",
     icon: Stethoscope,
-    status: "In Progress",
     technologies: ["React", "TypeScript", "Tailwind CSS"],
     image: hermedImage,
+    status: "In progress",
   },
   {
-    title: "El Shibili Construction & Development Portal",
+    title: "El Shibli Group",
     description:
-      "Developing a comprehensive web portal for El Shibili, a construction and development company, showcasing their services and projects.",
+      "A corporate portal for a construction and development company, presenting their services, past projects and numbers in one place.",
     icon: Building2,
-    status: "In Progress",
     technologies: ["React", "TypeScript", "Tailwind CSS"],
     image: elshibliImage,
-  },
-
-  {
-    title: "Premium Dental Supplies",
-    description:
-      "Creating an e-commerce platform for premium dental equipment and supplies, featuring product catalogs, ordering system, and customer portal.",
-    icon: Stethoscope,
-    status: "In Progress",
-    technologies: ["React", "TypeScript", "Tailwind CSS"],
-    image: dentalImage,
+    status: "In progress",
   },
 ];
 
-const ProjectCard = ({
-  project,
-  index,
-}: {
-  project: (typeof projects)[0];
-  index: number;
-}) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
-  const Icon = project.icon;
+const filters = ["All", "Live", "In progress"] as const;
+type Filter = (typeof filters)[number];
 
+const StatusBadge = ({ status }: { status?: string }) => {
+  if (!status) return null;
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-      animate={
-        isInView
-          ? { opacity: 1, x: 0 }
-          : { opacity: 0, x: index % 2 === 0 ? -50 : 50 }
-      }
-      transition={{ duration: 0.6, delay: index * 0.2 }}
-      className="h-full"
-    >
-      <Card className="group h-full flex flex-col hover:scale-[1.02] sm:hover:scale-105 transition-all duration-500 border-2 hover:border-primary relative overflow-hidden">
-        {/* Hover glow */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-          style={{ boxShadow: "var(--shadow-glow)" }}
-        />
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 text-[11px] font-medium text-foreground">
+      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+      {status}
+    </span>
+  );
+};
 
-        {/* Project Image */}
-        <div className="relative h-48 overflow-hidden">
+const TechPills = ({ items }: { items: string[] }) => (
+  <div className="flex flex-wrap gap-1.5">
+    {items.map((tech) => (
+      <span
+        key={tech}
+        className="rounded-md border border-border bg-secondary/60 px-2 py-1 text-[11px] font-medium text-muted-foreground"
+      >
+        {tech}
+      </span>
+    ))}
+  </div>
+);
+
+const FeaturedCard = ({ project }: { project: Project }) => {
+  const Icon = project.icon;
+  return (
+    <Tilt intensity={3} className="md:col-span-2">
+      <div className="group relative grid overflow-hidden rounded-3xl border border-border bg-card surface transition-shadow duration-500 hover:shadow-[0_30px_70px_-40px_hsl(var(--primary)/0.7)] md:grid-cols-2">
+        <div className="relative order-1 overflow-hidden md:order-2">
           <img
             src={project.image}
             alt={project.title}
-            className="w-full h-full object-fill transition-transform duration-500 group-hover:scale-105"
+            className="h-56 w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04] md:h-full"
+            loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-card/70 via-transparent to-transparent md:from-card/50" />
         </div>
 
-        {/* Card Header */}
-        <CardHeader className="flex-1">
-          <div className="flex items-start justify-between mb-4">
-            <div className="p-3 rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300">
-              <Icon className="w-8 h-8 text-primary" />
-            </div>
-            {project.status && (
-              <Badge
-                variant="secondary"
-                className="bg-primary/20 text-primary border-primary/30 animate-glow-pulse"
-              >
-                {project.status}
-              </Badge>
-            )}
+        <div className="order-2 flex flex-col justify-center gap-4 p-6 sm:p-8 md:order-1">
+          <div className="flex items-center gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary/10 text-primary">
+              <Icon className="h-5 w-5" />
+            </span>
+            <StatusBadge status={project.status} />
           </div>
-          <CardTitle className="text-2xl">{project.title}</CardTitle>
-          <CardDescription className="text-base mt-2">
-            {project.description}
-          </CardDescription>
-        </CardHeader>
-
-        {/* Card Content */}
-        <CardContent className="flex flex-col gap-4 relative z-10">
-          <div className="flex flex-wrap gap-2">
-            {project.technologies.map((tech) => (
-              <Badge
-                key={tech}
-                variant="outline"
-                className="group-hover:border-primary transition-colors"
-              >
-                {tech}
-              </Badge>
-            ))}
-          </div>
-
-          {/* View Live Button */}
+          <h3 className="font-display text-2xl font-semibold sm:text-3xl">{project.title}</h3>
+          <p className="text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+          <TechPills items={project.technologies} />
           {project.liveUrl && (
             <a
-              href={
-                project.liveUrl.startsWith("http")
-                  ? project.liveUrl
-                  : `https://${project.liveUrl}`
-              }
+              href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="self-start mt-2 px-5 py-2 rounded-lg bg-primary/70 text-white font-semibold hover:bg-primary/90 hover:scale-105 transition-all duration-300 relative z-10"
+              className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-14px_hsl(var(--primary)/0.9)]"
             >
-              View Live
+              View live
+              <ArrowUpRight className="h-4 w-4" />
             </a>
           )}
-        </CardContent>
-      </Card>
-    </motion.div>
+        </div>
+      </div>
+    </Tilt>
+  );
+};
+
+const ProjectCard = ({ project }: { project: Project }) => {
+  const Icon = project.icon;
+  return (
+    <Tilt intensity={4} className="h-full">
+      <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card surface transition-shadow duration-500 hover:shadow-[0_28px_60px_-38px_hsl(var(--primary)/0.75)]">
+        <div className="relative h-44 overflow-hidden sm:h-48">
+          <img
+            src={project.image}
+            alt={project.title}
+            className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]"
+            loading="lazy"
+          />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-card to-transparent" />
+          <span className="absolute left-4 top-4 grid h-9 w-9 place-items-center rounded-lg bg-card/85 text-primary backdrop-blur">
+            <Icon className="h-4 w-4" />
+          </span>
+        </div>
+
+        <div className="flex flex-1 flex-col gap-3 p-5">
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="font-display text-lg font-semibold leading-tight">{project.title}</h3>
+            <StatusBadge status={project.status} />
+          </div>
+          <p className="clamp-3 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+          <div className="mt-auto space-y-4 pt-2">
+            <TechPills items={project.technologies} />
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-foreground"
+              >
+                View live
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </Tilt>
   );
 };
 
 export const Projects = () => {
-  return (
-    <section id="projects" className="py-16 sm:py-20 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-10 sm:mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">
-            Featured Projects
-          </h2>
-          <p className="text-muted-foreground text-base sm:text-lg px-2">
-            A showcase of my recent work and personal projects
-          </p>
-        </motion.div>
+  const [filter, setFilter] = useState<Filter>("All");
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.title} project={project} index={index} />
+  const visible = useMemo(() => {
+    if (filter === "Live") return projects.filter((p) => !p.status);
+    if (filter === "In progress") return projects.filter((p) => p.status);
+    return projects;
+  }, [filter]);
+
+  const [featured, ...rest] = visible;
+
+  return (
+    <section id="work" className="px-4 py-20 sm:px-6 sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-10 flex flex-col gap-6 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.5 }}
+          >
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+              Selected work
+            </p>
+            <h2 className="font-display text-4xl font-bold sm:text-5xl">Projects</h2>
+            <p className="mt-3 max-w-md text-muted-foreground">
+              Client sites and applications, live and in progress.
+            </p>
+          </motion.div>
+
+          <div className="flex flex-wrap gap-2">
+            {filters.map((f) => {
+              const count =
+                f === "All"
+                  ? projects.length
+                  : f === "Live"
+                    ? projects.filter((p) => !p.status).length
+                    : projects.filter((p) => p.status).length;
+              return (
+                <button
+                  key={f}
+                  onClick={() => setFilter(f)}
+                  className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-300 ${
+                    filter === f
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-card/60 text-muted-foreground hover:border-primary/50 hover:text-foreground"
+                  }`}
+                >
+                  {f}
+                  <span className="ml-1.5 opacity-60">{count}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 sm:gap-6">
+          {featured && <FeaturedCard key={featured.title} project={featured} />}
+          {rest.map((project) => (
+            <ProjectCard key={project.title} project={project} />
           ))}
         </div>
       </div>

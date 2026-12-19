@@ -1,19 +1,23 @@
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { Nav } from "@/components/Nav";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { Ambient } from "@/components/Ambient";
 import { Hero } from "@/components/Hero";
+import { About } from "@/components/About";
+import { Experience } from "@/components/Experience";
 import { Skills } from "@/components/Skills";
 import { Projects } from "@/components/Projects";
-import { About } from "@/components/About";
-import {Experience} from "@/components/Experience";
 import { Pricing } from "@/components/Pricing";
 import { Contact } from "@/components/Contact";
-import { Footer } from "@/components/Footer";
 import { MarqueeName } from "@/components/MarqueeName";
+import { Footer } from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="min-h-screen transition-colors duration-500 overflow-x-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ThemeToggle />
+    <div className="noise relative min-h-screen overflow-x-hidden transition-colors duration-500">
+      <Ambient />
+      <ScrollProgress />
+      <Nav />
+      <main className="relative z-[2]">
         <Hero />
         <About />
         <Experience />
@@ -23,7 +27,7 @@ const Index = () => {
         <Contact />
         <MarqueeName />
         <Footer />
-      </div>
+      </main>
     </div>
   );
 };

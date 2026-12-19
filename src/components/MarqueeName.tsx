@@ -4,31 +4,20 @@ export const MarqueeName = () => {
   const name = "Ziad Mohamed";
 
   return (
-    <div className="py-12 sm:py-20 overflow-hidden whitespace-nowrap select-none pointer-events-none">
+    <div className="pointer-events-none select-none overflow-hidden whitespace-nowrap py-10 sm:py-16">
       <motion.div
         className="flex"
-        animate={{
-          x: ["0%", "-50%"],
-        }}
-        transition={{
-          duration: 15,
-          ease: "linear",
-          repeat: Infinity,
-          repeatType: "loop",
-        }}
+        animate={{ x: ["0%", "-50%"] }}
+        transition={{ duration: 26, ease: "linear", repeat: Infinity, repeatType: "loop" }}
       >
-        {/* Duplicated content + animating to -50% creates one continuous seamless loop */}
-        {[...Array(2)].map((_, idx) => (
-          <div key={idx} className="flex shrink-0 items-center">
-            {[...Array(4)].map((_, i) => (
-              <span
-                key={i}
-                className="text-6xl sm:text-8xl md:text-9xl font-black uppercase tracking-tighter px-4 sm:px-10 text-muted-foreground/10 italic"
-              >
-                {name}{" "}
-                <span className="mx-2 sm:mx-6 text-primary/40 not-italic">
-                  ||
+        {[0, 1].map((block) => (
+          <div key={block} className="flex shrink-0 items-center">
+            {[0, 1, 2, 3].map((i) => (
+              <span key={i} className="flex items-center">
+                <span className="font-display text-6xl font-bold uppercase tracking-tighter text-foreground/[0.07] sm:text-8xl md:text-9xl">
+                  {name}
                 </span>
+                <span className="mx-6 h-2 w-2 rounded-full bg-accent/50 sm:mx-10" />
               </span>
             ))}
           </div>

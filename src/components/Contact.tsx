@@ -1,50 +1,37 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Send, Github, MessageCircle, Facebook } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import emailjs from "@emailjs/browser";
 
-const socialLinks = [
+const details = [
+  { icon: Mail, label: "ziadhamed635@gmail.com", href: "mailto:ziadhamed635@gmail.com" },
   { icon: Phone, label: "+20 101 834 9359", href: "tel:+201018349359" },
-  {
-    icon: Mail,
-    label: "ziadhamed635@gmail.com",
-    href: "mailto:ziadhamed635@gmail.com",
-  },
-  {
-    icon: MapPin,
-    label: "Egypt, New Damietta",
-    href: "https://maps.google.com/?q=Egypt,New+Damietta",
-  },
+  { icon: MapPin, label: "New Damietta, Egypt", href: "https://maps.google.com/?q=New+Damietta,Egypt" },
 ];
 
-// EmailJS Configuration
+const socials = [
+  { icon: Github, href: "https://github.com/ZiadMohamed10", label: "GitHub" },
+  { icon: MessageCircle, href: "https://wa.me/201018349359", label: "WhatsApp" },
+  { icon: Facebook, href: "https://www.facebook.com/ziad.mohamed.558717", label: "Facebook" },
+];
+
+// EmailJS
 const EMAILJS_SERVICE_ID = "service_portfolio";
 const EMAILJS_TEMPLATE_ID = "template_contact";
 const EMAILJS_PUBLIC_KEY = "ubNcbbdDZGy71ThSq";
 
-export const Contact = () => {
-  const ref = useRef(null);
-  const formRef = useRef<HTMLFormElement>(null);
-  const isInView = useInView(ref, { once: true });
-  const { toast } = useToast();
+const fieldClass =
+  "w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition-all duration-300 placeholder:text-muted-foreground/70 focus:border-primary/60 focus:ring-4 focus:ring-primary/10";
 
+export const Contact = () => {
+  const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
     if (isSubmitting) return;
-
     setIsSubmitting(true);
 
     try {
@@ -61,19 +48,14 @@ export const Contact = () => {
       );
 
       toast({
-        title: "Message Sent!",
-        description: "Thanks for reaching out. I'll get back to you soon!",
+        title: "Message sent",
+        description: "Thanks for reaching out. I'll get back to you soon.",
       });
-
-      setFormData({
-        name: "",
-        email: "",
-        message: "",
-      });
+      setFormData({ name: "", email: "", message: "" });
     } catch (error) {
       toast({
-        title: "Error",
-        description: "Failed to send message. Please try again.",
+        title: "Couldn't send",
+        description: "Something went wrong. Try again, or email me directly.",
         variant: "destructive",
       });
     } finally {
@@ -82,120 +64,107 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-20 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-10 sm:mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">
-            Get In Touch
-          </h2>
-          <p className="text-muted-foreground text-base sm:text-lg">
-            Let's work together on your next project
-          </p>
-        </motion.div>
+    <section id="contact" className="px-4 py-20 sm:px-6 sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-7 surface sm:p-12">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full blur-3xl"
+            style={{ background: "radial-gradient(circle, hsl(var(--accent) / 0.45), transparent 70%)" }}
+          />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12">
-          {/* Left Section - Contact Info */}
-          <motion.div
-            ref={ref}
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-            transition={{ duration: 0.6 }}
-            className="space-y-8"
-          >
-            <h3 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">
-              Contact Information
-            </h3>
-            <div className="space-y-4">
-              {socialLinks.map((link, index) => {
-                const Icon = link.icon;
-                return (
-                  <motion.a
-                    key={link.label}
-                    href={link.href}
+          <div className="relative grid gap-12 md:grid-cols-2 md:gap-16">
+            <div>
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.5 }}
+              >
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                  Contact
+                </p>
+                <h2 className="font-display text-4xl font-bold leading-tight sm:text-5xl">
+                  Got something to build?
+                </h2>
+                <p className="mt-4 max-w-sm text-muted-foreground">
+                  Tell me what you need and roughly when. I&apos;ll come back with a
+                  plan, a price and a timeline, not a sales pitch.
+                </p>
+              </motion.div>
+
+              <div className="mt-8 space-y-2.5">
+                {details.map(({ icon: Icon, label, href }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith("http") ? "_blank" : undefined}
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-all duration-300 hover:border-border hover:bg-secondary/50"
+                  >
+                    <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary/10 text-primary">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <span className="text-sm">{label}</span>
+                  </a>
+                ))}
+              </div>
+
+              <div className="mt-8 flex gap-2">
+                {socials.map(({ icon: Icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={
-                      isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }
-                    }
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
-                    className="flex items-center gap-4 p-4 rounded-lg bg-card border border-border hover:border-primary transition-all duration-300 hover:scale-105 group"
+                    aria-label={label}
+                    className="grid h-10 w-10 place-items-center rounded-full border border-border text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60 hover:text-primary"
                   >
-                    <div className="p-3 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                      <Icon className="w-5 h-5 text-primary" />
-                    </div>
-                    <span className="text-base">{link.label}</span>
-                  </motion.a>
-                );
-              })}
+                    <Icon className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
             </div>
-          </motion.div>
 
-          {/* Right Section - Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
-            transition={{ duration: 0.6 }}
-          >
-            <form ref={formRef} onSubmit={onSubmit} className="space-y-6">
-              <div>
-                <Input
-                  placeholder="Your Name"
-                  name="name"
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  required
-                  className="bg-card border-border focus:border-primary transition-colors"
-                />
-              </div>
-
-              <div>
-                <Input
-                  type="email"
-                  placeholder="Your Email"
-                  name="email"
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  required
-                  className="bg-card border-border focus:border-primary transition-colors"
-                />
-              </div>
-
-              <div>
-                <Textarea
-                  placeholder="Your Message"
-                  name="message"
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  required
-                  rows={6}
-                  className="bg-card border-border focus:border-primary transition-colors resize-none"
-                />
-              </div>
-
-              <Button
+            <form onSubmit={onSubmit} className="space-y-3">
+              <input
+                name="name"
+                placeholder="Your name"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                required
+                className={fieldClass}
+              />
+              <input
+                type="email"
+                name="email"
+                placeholder="Your email"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                required
+                className={fieldClass}
+              />
+              <textarea
+                name="message"
+                placeholder="What do you need built?"
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                required
+                rows={6}
+                className={`${fieldClass} resize-none`}
+              />
+              <button
                 type="submit"
-                size="lg"
                 disabled={isSubmitting}
-                className="w-full group relative overflow-hidden"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-18px_hsl(var(--primary)/0.95)] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {isSubmitting ? "Sending..." : "Send Message"}
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-              </Button>
+                {isSubmitting ? "Sending…" : "Send message"}
+                {!isSubmitting && (
+                  <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                )}
+              </button>
             </form>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

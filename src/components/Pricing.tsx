@@ -1,171 +1,136 @@
-import { motion, animate } from "framer-motion";
-import { Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+import { Check, Sparkles } from "lucide-react";
+import { TiltCard } from "@/components/Tilt";
 
 const plans = [
   {
     title: "Landing Page",
     price: "$170",
+    was: "$200",
+    blurb: "One page that makes the offer obvious.",
     features: [
-      "Modern Responsive Design",
-      "Single Page Website",
-      "Fast Loading Performance",
-      "Contact Form Integration",
-      "SEO-Friendly Structure",
-      "Deployment Included (Hosting & Domain Not Included)",
+      "Modern responsive design",
+      "Single page website",
+      "Fast loading performance",
+      "Contact form integration",
+      "SEO-friendly structure",
+      "Deployment included",
     ],
     popular: false,
   },
   {
     title: "Business Website",
     price: "$300",
+    blurb: "The full site: pages, structure, and a reason to stay.",
     features: [
-      "Multi-Page Website",
-      "Responsive Design",
+      "Multi-page website",
+      "Responsive design",
       "Modern UI/UX",
-      "Contact Forms",
-      "SEO Optimization",
-      "Smooth Animations",
-      "Deployment Included (Hosting & Domain Not Included)",
+      "Contact forms",
+      "SEO optimisation",
+      "Smooth animations",
+      "Deployment included",
     ],
     popular: true,
   },
   {
-    title: "Full Web Application",
+    title: "Web Application",
     price: "$500",
+    blurb: "When the site has to store, sort and protect data.",
     features: [
-      "Authentication System",
-      "Admin Dashboard",
-      "Database Integration",
-      "CRUD Operations",
-      "User Management",
-      "API Integration",
-      "Deployment Included (Hosting & Domain Not Included)",
+      "Authentication system",
+      "Admin dashboard",
+      "Database integration",
+      "CRUD operations",
+      "User management",
+      "API integration",
+      "Deployment included",
     ],
     popular: false,
   },
 ];
 
-const scrollToSection = (id: string) => {
-  const element = document.getElementById(id);
-
-  if (element) {
-    const targetPosition = element.getBoundingClientRect().top + window.scrollY;
-
-    animate(window.scrollY, targetPosition, {
-      duration: 1.2,
-      ease: [0.45, 0, 0.55, 1],
-      onUpdate: (value) => window.scrollTo(0, value),
-    });
-  }
-};
+const scrollTo = (id: string) =>
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
 export const Pricing = () => {
   return (
-    <section id="pricing" className="py-24 px-4 sm:px-6 max-w-7xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="text-center mb-14"
-      >
-        <h2 className="text-4xl md:text-5xl font-bold mb-4">Pricing Plans</h2>
+    <section id="pricing" className="px-4 py-20 sm:px-6 sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.5 }}
+          className="mb-12 max-w-2xl"
+        >
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+            Working together
+          </p>
+          <h2 className="font-display text-4xl font-bold sm:text-5xl">Pricing</h2>
+          <p className="mt-3 text-muted-foreground">
+            Straight starting points. The final number depends on what the project
+            actually needs, and I&apos;ll say so before we start.
+          </p>
+        </motion.div>
 
-        <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-          Choose the package that best fits your project needs.
-        </p>
-      </motion.div>
-
-      <div className="grid gap-8 md:grid-cols-3">
-        {plans.map((plan, index) => (
-          <motion.div
-            key={plan.title}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.5,
-              delay: index * 0.15,
-            }}
-            whileHover={{
-              y: -10,
-            }}
-            className={`relative rounded-3xl border backdrop-blur-sm p-8 transition-all duration-300
-            ${
-              plan.popular
-                ? "border-primary shadow-lg shadow-primary/20 scale-105"
-                : "border-border"
-            }`}
-          >
-            {plan.popular && (
-              <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                <span className="bg-primary text-primary-foreground text-sm px-4 py-2 rounded-full font-medium">
-                  Most Popular
-                </span>
-              </div>
-            )}
-
-            <h3 className="text-2xl font-bold mb-4">{plan.title}</h3>
-
-            <div className="mb-6">
-              {plan.title === "Landing Page" ? (
-                <>
-                  <p className="text-muted-foreground line-through text-lg">
-                    $200
-                  </p>
-
-                  <div className="flex items-center gap-2">
-                    <span className="text-5xl font-bold">$170</span>
-
-                    <span className="bg-primary/10 text-primary text-xs px-2 py-1 rounded-full">
-                      Save $30
-                    </span>
-                  </div>
-
-                  <p className="text-sm text-muted-foreground mt-2">
-                    Starting At
-                  </p>
-                </>
-              ) : (
-                <>
-                  <span className="text-5xl font-bold">{plan.price}</span>
-
-                  <p className="text-sm text-muted-foreground mt-2">
-                    Starting At
-                  </p>
-                </>
-              )}
-            </div>
-
-            <ul className="space-y-4 mb-8">
-              {plan.features.map((feature) => (
-                <li key={feature} className="flex items-center gap-3">
-                  <Check className="h-5 w-5 text-primary shrink-0" />
-                  <span className="text-muted-foreground">{feature}</span>
-                </li>
-              ))}
-            </ul>
-
-            <Button
-              className="w-full"
-              onClick={() => scrollToSection("contact")}
+        <div className="grid gap-5 md:grid-cols-3 sm:gap-6">
+          {plans.map((plan, index) => (
+            <TiltCard key={plan.title} delay={index * 0.08} intensity={4}>
+            <div
+              className={`relative flex h-full flex-col rounded-3xl border p-7 transition-colors duration-500 ${
+                plan.popular
+                  ? "border-primary/60 bg-card shadow-[0_30px_70px_-45px_hsl(var(--primary)/0.9)]"
+                  : "border-border bg-card/60 hover:border-primary/40"
+              }`}
             >
-              Get Started
-            </Button>
-          </motion.div>
-        ))}
-      </div>
+              {plan.popular && (
+                <span className="absolute -top-3 left-7 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-[11px] font-semibold text-primary-foreground">
+                  <Sparkles className="h-3 w-3" />
+                  Most picked
+                </span>
+              )}
 
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.2 }}
-        className="text-center text-sm text-muted-foreground mt-12"
-      >
-        Final pricing depends on project requirements and complexity.
-      </motion.p>
+              <h3 className="font-display text-xl font-semibold">{plan.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{plan.blurb}</p>
+
+              <div className="mt-6 flex items-end gap-2">
+                <span className="font-display text-4xl font-bold">{plan.price}</span>
+                {plan.was && (
+                  <span className="pb-1 text-sm text-muted-foreground line-through">{plan.was}</span>
+                )}
+                <span className="pb-1.5 text-xs text-muted-foreground">starting</span>
+              </div>
+
+              <ul className="mt-6 flex-1 space-y-3">
+                {plan.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-2.5 text-sm">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span className="text-muted-foreground">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <button
+                onClick={() => scrollTo("contact")}
+                className={`mt-7 w-full rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
+                  plan.popular
+                    ? "bg-primary text-primary-foreground hover:shadow-[0_16px_34px_-16px_hsl(var(--primary)/0.95)]"
+                    : "border border-border bg-transparent hover:border-primary/60"
+                }`}
+              >
+                Start a project
+              </button>
+            </div>
+            </TiltCard>
+          ))}
+        </div>
+
+        <p className="mt-8 text-center text-sm text-muted-foreground">
+          Hosting and domain are billed separately at cost. Every plan includes the
+          handover: the repo, the deploy and a walkthrough.
+        </p>
+      </div>
     </section>
   );
 };

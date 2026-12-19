@@ -67,7 +67,6 @@ const projects = [
     description:
       "A patient records system for a neurology and physiotherapy clinic in Egypt. The reception desk and the doctor work from the same data, one on a PC and one from his phone, with nothing to install. The interface is Arabic and right to left, and the whole system runs on a single Cloudflare Worker with a serverless SQL database.",
     icon: Stethoscope,
-    status: "Demo",
     technologies: [
       "Cloudflare Workers",
       "D1(SQLite)",

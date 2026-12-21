@@ -208,8 +208,8 @@ export const Hero = () => {
               className="absolute bottom-0 left-0 rounded-2xl border border-border bg-card px-4 py-2.5 shadow-[0_20px_40px_-22px_rgba(0,0,0,0.35)]"
               style={{ transform: "translateZ(95px)" }}
             >
-              <p className="font-display text-base font-bold leading-none">8</p>
-              <p className="mt-1 text-[10px] text-muted-foreground">projects shipped</p>
+              <p className="font-display text-base font-bold leading-none">2</p>
+              <p className="mt-1 text-[10px] text-muted-foreground">client projects delivered</p>
             </motion.div>
 
             <motion.div

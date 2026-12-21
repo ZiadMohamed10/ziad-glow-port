@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
-  Building2,
   Dumbbell,
   Hotel,
   Scale,
@@ -11,12 +10,10 @@ import {
 } from "lucide-react";
 import { Tilt } from "@/components/Tilt";
 import rightsImage from "@/assets/Rights.png";
-import elshibliImage from "@/assets/Elshibli.png";
-import hermedImage from "@/assets/Hermed.png";
 import vyronImage from "@/assets/Vyron.png";
 import elixirImage from "@/assets/Elixir.png";
 import hotelbookingImage from "@/assets/Hotelbooking.png";
-import elazzounyclinicImage from "@/assets/elazzounyclinic.png";
+import clinicRecordsImage from "@/assets/clinic-records.png";
 
 type Project = {
   title: string;
@@ -39,12 +36,21 @@ const projects: Project[] = [
     liveUrl: "https://www.rightsgrp.com",
   },
   {
-    title: "El-Azzouny Clinic Records",
+    title: "Elixir",
     description:
-      "A patient records system for a neurology and physiotherapy clinic. The reception desk works on a PC and the doctor from his phone, on the same data, with nothing to install. Arabic and right-to-left, on one Cloudflare Worker with a serverless SQL database.",
+      "A perfume brand site built around the product photography: quiet type, generous space and just enough motion to feel expensive.",
+    icon: SprayCan,
+    technologies: ["React 19", "TypeScript", "TanStack Start", "Tailwind CSS", "Supabase", "Cloudflare"],
+    image: elixirImage,
+    liveUrl: "https://elixir.website",
+  },
+  {
+    title: "Clinic Records System",
+    description:
+      "A patient records system for a neurology and physiotherapy clinic: staff roles, patient visits, prescriptions, lab requests and A4 prescription printing, in Arabic and right to left. Built end to end on Cloudflare Workers with TypeScript, D1 and R2.",
     icon: Stethoscope,
     technologies: ["Cloudflare Workers", "D1", "R2", "Vanilla JavaScript", "HTML/CSS", "Cron jobs"],
-    image: elazzounyclinicImage,
+    image: clinicRecordsImage,
     liveUrl: "https://elazzouny-clinic.ziadhamed635.workers.dev/",
   },
   {
@@ -57,15 +63,6 @@ const projects: Project[] = [
     liveUrl: "https://vyron-rho.vercel.app/",
   },
   {
-    title: "Elixir",
-    description:
-      "A perfume brand site built around the product photography: quiet type, generous space and just enough motion to feel expensive.",
-    icon: SprayCan,
-    technologies: ["React 19", "TypeScript", "TanStack Start", "Tailwind CSS", "Supabase", "Cloudflare"],
-    image: elixirImage,
-    liveUrl: "https://elixir.website",
-  },
-  {
     title: "Hotel Booking",
     description:
       "A booking platform for browsing rooms, reading the details that matter and reserving without friction.",
@@ -73,24 +70,6 @@ const projects: Project[] = [
     technologies: ["React 19", "Vite", "React Router", "JavaScript", "Tailwind CSS", "Clerk"],
     image: hotelbookingImage,
     liveUrl: "https://hotel-booking-bice-seven.vercel.app/",
-  },
-  {
-    title: "Hermed",
-    description:
-      "A catalogue and ordering platform for premium dental instruments and supplies, with a product catalogue, an ordering flow and a customer portal.",
-    icon: Stethoscope,
-    technologies: ["React", "TypeScript", "Tailwind CSS"],
-    image: hermedImage,
-    status: "In progress",
-  },
-  {
-    title: "El Shibli Group",
-    description:
-      "A corporate portal for a construction and development company, presenting their services, past projects and numbers in one place.",
-    icon: Building2,
-    technologies: ["React", "TypeScript", "Tailwind CSS"],
-    image: elshibliImage,
-    status: "In progress",
   },
 ];
 
@@ -244,6 +223,7 @@ export const Projects = () => {
                   : f === "Live"
                     ? projects.filter((p) => !p.status).length
                     : projects.filter((p) => p.status).length;
+              if (count === 0) return null;
               return (
                 <button
                   key={f}

@@ -5,6 +5,7 @@ import {
   Dumbbell,
   Hotel,
   Scale,
+  Shirt,
   SprayCan,
   Stethoscope,
 } from "lucide-react";
@@ -14,6 +15,7 @@ import vyronImage from "@/assets/Vyron.png";
 import elixirImage from "@/assets/Elixir.png";
 import hotelbookingImage from "@/assets/Hotelbooking.png";
 import clinicRecordsImage from "@/assets/clinic-records.png";
+import kairoImage from "@/assets/kairo.png";
 
 type Project = {
   title: string;
@@ -43,6 +45,15 @@ const projects: Project[] = [
     technologies: ["React 19", "TypeScript", "TanStack Start", "Tailwind CSS", "Supabase", "Cloudflare"],
     image: elixirImage,
     liveUrl: "https://elixir.website",
+  },
+  {
+    title: "KAIRO",
+    description:
+      "An e-commerce storefront with a full admin dashboard for a clothing label: product catalogue with sizes and stock, cart, cash-on-delivery checkout, customer accounts, and a dashboard for products, orders, customers and shipping across all 28 governorates.",
+    icon: Shirt,
+    technologies: ["React", "TypeScript", "Tailwind CSS", "Cloudflare Workers", "D1"],
+    image: kairoImage,
+    liveUrl: "https://kairo.ziadhamed635.workers.dev",
   },
   {
     title: "Clinic Records System",
